@@ -405,6 +405,34 @@ window.addEventListener('DOMContentLoaded', function () {
 
 <body>
 
+<!-- PASSWORT-SPERRE: Passwort unten bei PASSWORT aendern -->
+<div id="pwsperre" style="position:fixed;inset:0;z-index:99999;background:#3b2a22;display:flex;align-items:center;justify-content:center;font-family:sans-serif">
+  <form id="pwform" style="background:#fff;padding:28px 32px;border-radius:12px;text-align:center;box-shadow:0 6px 30px rgba(0,0,0,.45)">
+    <div style="font-size:20px;font-weight:bold;margin-bottom:12px">&#9749; Sophias Kaffee-Mission</div>
+    <input id="pwfeld" type="password" placeholder="Passwort" autocomplete="off" style="font-size:16px;padding:8px 10px;border:1px solid #999;border-radius:6px">
+    <button type="submit" style="font-size:16px;padding:8px 14px;margin-left:6px;border:0;border-radius:6px;background:#3b2a22;color:#fff;cursor:pointer">Los</button>
+    <div id="pwfehler" style="color:#b00020;margin-top:10px;min-height:1.2em"></div>
+  </form>
+</div>
+<script>
+(function () {
+  var PASSWORT = "kaffee";   // <- hier dein Passwort eintragen
+  var sperre = document.getElementById("pwsperre");
+  if (localStorage.getItem("sophia_ok") === "1") { sperre.remove(); return; }
+  document.getElementById("pwfeld").focus();
+  document.getElementById("pwform").addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (document.getElementById("pwfeld").value.trim().toLowerCase() === PASSWORT.toLowerCase()) {
+      localStorage.setItem("sophia_ok", "1");
+      sperre.remove();
+      var c = document.getElementById("canvas"); if (c) c.focus();
+    } else {
+      document.getElementById("pwfehler").textContent = "Leider falsch, nochmal versuchen.";
+    }
+  });
+})();
+</script>
+
     <div id="transfer" align=center>
 <!--        <div class="spinner" id='spinner'></div> -->
         <div class="emscripten" id="status">Downloading...</div>
